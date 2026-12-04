@@ -1,6 +1,6 @@
 apply plugin: 'application'
 
-mainClassName = 'org.qcmg.qsv.QSV'
+application { mainClass = 'org.qcmg.qsv.QSV' }
 def scriptname = 'qsv'
 def isExecutable = true
 

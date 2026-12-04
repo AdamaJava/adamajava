@@ -1,6 +1,6 @@
 apply plugin: 'application'
 
-mainClassName = 'org.qcmg.qmule.Main'
+application { mainClass = 'org.qcmg.qmule.Main' }
 def scriptname = 'qmule'
 def isExecutable = true
 

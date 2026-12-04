@@ -1,6 +1,6 @@
 apply plugin: 'application'
 
-mainClassName = 'org.qcmg.qbamannotate.Main'
+application { mainClass = 'org.qcmg.qbamannotate.Main' }
 def scriptname = 'qbamannotate'
 def isExecutable = true
 
