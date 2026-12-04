@@ -1,7 +1,7 @@
 apply plugin: 'application'
 def xmlVersion = '0.3'
 
-mainClassName = 'org.qcmg.motif.Motif'
+application { mainClass = 'org.qcmg.motif.Motif' }
 def scriptname = 'qmotif'
 def isExecutable = true
 

@@ -1,6 +1,6 @@
 apply plugin: 'application'
 
-mainClassName = 'org.qcmg.bammerge.Main'
+application { mainClass = 'org.qcmg.bammerge.Main' }
 def scriptname = 'qbammerge'
 def isExecutable = true
 

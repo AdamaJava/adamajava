@@ -1,6 +1,6 @@
 apply plugin: 'application'
 
-mainClassName = 'org.qcmg.qprofiler.QProfiler'
+application { mainClass = 'org.qcmg.qprofiler.QProfiler' }
 def scriptname = 'qprofiler'
 def isExecutable = true
 

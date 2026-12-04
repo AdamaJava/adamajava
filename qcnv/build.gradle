@@ -1,6 +1,6 @@
 apply plugin: 'application'
 
-mainClassName = 'org.qcmg.cnv.Main'
+application { mainClass = 'org.qcmg.cnv.Main' }
 def scriptname = 'qcnv'
 def isExecutable = true
 

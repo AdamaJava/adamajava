@@ -1,7 +1,7 @@
 
 apply plugin: 'application'
 
-mainClassName = 'org.qcmg.sig.QSignature'
+application { mainClass = 'org.qcmg.sig.QSignature' }
 def scriptname = 'qsignature'
 def isExecutable = true
 

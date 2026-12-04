@@ -1,7 +1,7 @@
 apply plugin: 'application'
 apply plugin: 'scala'
 
-mainClassName = 'au.edu.qimr.indel.Main'
+application { mainClass = 'au.edu.qimr.indel.Main' }
 def scriptname = 'q3indel'
 def isExecutable = true
 
