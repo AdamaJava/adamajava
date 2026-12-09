@@ -1,6 +1,6 @@
 apply plugin: 'application'
 
-mainClassName = 'org.qcmg.coverage.Coverage'
+application { mainClass = 'org.qcmg.coverage.Coverage' }
 def scriptname = 'qcoverage'
 def isExecutable = true
 

@@ -1,6 +1,6 @@
 apply plugin: 'application'
 
-mainClassName = 'org.qcmg.split.Main'
+application { mainClass = 'org.qcmg.split.Main' }
 def scriptname = 'qsplit'
 def isExecutable = true
 

@@ -79,20 +79,20 @@ public class MetricsHtmlRecord extends HtmlRecord {
 	}
 
 	private void addToMaps(String hdf, String[] values) {
-		Integer pos = new Integer(values[POS_INDEX]);
+		Integer pos = Integer.valueOf(values[POS_INDEX]);
 		//clips
-		Integer clipCount = new Integer(values[CLIP_SSTART_INDEX_F]) + new Integer(values[CLIP_SSTART_INDEX_R]) + new Integer(values[CLIP_HSTART_INDEX_F]) + new Integer(values[CLIP_HSTART_INDEX_R]);
+		Integer clipCount = Integer.valueOf(values[CLIP_SSTART_INDEX_F]) + Integer.valueOf(values[CLIP_SSTART_INDEX_R]) + Integer.valueOf(values[CLIP_HSTART_INDEX_F]) + Integer.valueOf(values[CLIP_HSTART_INDEX_R]);
 		addToMap(hdf, pos, clips, clipCount);
 		//indels
-		Integer indelCount = new Integer(values[DEL_INDEX_F]) + new Integer(values[DEL_INDEX_R]) + new Integer(values[INS_INDEX_F]) + new Integer(values[INS_INDEX_R]);
+		Integer indelCount = Integer.valueOf(values[DEL_INDEX_F]) + Integer.valueOf(values[DEL_INDEX_R]) + Integer.valueOf(values[INS_INDEX_F]) + Integer.valueOf(values[INS_INDEX_R]);
 		addToMap(hdf, pos, indels, indelCount);
 		//nonrefbases
-		Integer nonrefCount = new Integer(values[NONREF_INDEX_F]) + new Integer(values[NONREF_INDEX_R]);
+		Integer nonrefCount = Integer.valueOf(values[NONREF_INDEX_F]) + Integer.valueOf(values[NONREF_INDEX_R]);
 		addToMap(hdf, pos, nonrefs, nonrefCount);
 		//totals
-		Integer totalCount = new Integer(values[REF_INDEX_F]) + new Integer(values[REF_INDEX_R]) + new Integer(values[NONREF_INDEX_F]) + new Integer(values[NONREF_INDEX_R]) + clipCount + new Integer(values[DEL_INDEX_F]) + new Integer(values[DEL_INDEX_R]);
+		Integer totalCount = Integer.valueOf(values[REF_INDEX_F]) + Integer.valueOf(values[REF_INDEX_R]) + Integer.valueOf(values[NONREF_INDEX_F]) + Integer.valueOf(values[NONREF_INDEX_R]) + clipCount + Integer.valueOf(values[DEL_INDEX_F]) + Integer.valueOf(values[DEL_INDEX_R]);
 		addToMap(hdf, pos, totals, totalCount);
-		Integer mapqCount = new Integer(values[MQ_INDEX_F]) + new Integer(values[MQ_INDEX_R]);
+		Integer mapqCount = Integer.valueOf(values[MQ_INDEX_F]) + Integer.valueOf(values[MQ_INDEX_R]);
 		addToMap(hdf, pos, mapqs, mapqCount);
 	}
 

@@ -17,9 +17,9 @@ public class PileupUtilTest {
 		String[] splitTime = time.split(":");
 		assertNotNull(time);
 		assertEquals(3, splitTime.length);
-		Integer hour = new Integer(splitTime[0]);
-		Integer min = new Integer(splitTime[1]);
-		Integer sec = new Integer(splitTime[2]);
+		Integer hour = Integer.valueOf(splitTime[0]);
+		Integer min = Integer.valueOf(splitTime[1]);
+		Integer sec = Integer.valueOf(splitTime[2]);
 		assertTrue(hour.intValue() >= 0 && hour.intValue() <=24);
 		assertTrue(min.intValue() >= 0 && hour.intValue() <=59);
 		assertTrue(sec.intValue() >= 0 && sec.intValue() <=59);

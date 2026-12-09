@@ -67,7 +67,7 @@ public class BootstrapMT {
 		this.startTime = startTime;		
 		this.hdf = new PileupHDF(options.getHdfFile(), true, false);
 		
-		this.metaDS = new MetadataRecordDS(hdf, options.getLowReadCount(), options.getPercentNonRef(), new Integer(0));
+		this.metaDS = new MetadataRecordDS(hdf, options.getLowReadCount(), options.getPercentNonRef(), Integer.valueOf(0));
 		this.referenceDS = new MetadataReferenceDS(hdf, options.getReferenceFile());	
 		
 		logger.info("Reference file: "  + options.getReferenceFile());
@@ -94,7 +94,7 @@ public class BootstrapMT {
 		mergeMode  = true;
 		this.hdf = new PileupHDF(options.getHdfFile(), false, false);
 		 
-		this.metaDS = new MetadataRecordDS(hdf, options.getLowReadCount(), options.getPercentNonRef(), new Integer(0));
+		this.metaDS = new MetadataRecordDS(hdf, options.getLowReadCount(), options.getPercentNonRef(), Integer.valueOf(0));
 		this.referenceDS = new MetadataReferenceDS(hdf, options.getReferenceFile());
 		logger.info("Chunk size is " + chunk + " No of threads: " + noOfThreads + " Mode: " + options.getMode());
 	}

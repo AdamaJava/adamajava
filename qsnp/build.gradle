@@ -1,7 +1,7 @@
 apply plugin: 'application'
 apply plugin: 'scala'
 
-mainClassName = 'org.qcmg.snp.Main'
+application { mainClass = 'org.qcmg.snp.Main' }
 def scriptname = 'qsnp'
 def isExecutable = true
 

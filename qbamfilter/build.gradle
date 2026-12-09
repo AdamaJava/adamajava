@@ -1,6 +1,6 @@
 apply plugin: 'application'
 
-mainClassName = 'org.qcmg.qbamfilter.query.Query'
+application { mainClass = 'org.qcmg.qbamfilter.query.Query' }
 def scriptname = 'qbamfilter'
 def isExecutable = true
 

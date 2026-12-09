@@ -46,8 +46,8 @@ public class OptionsIniTest {
 		
 		//default value
 		assertEquals("INFO", options.getLogLevel());
-		assertEquals(new Integer(10), options.getLowReadCount());
-		assertEquals(new Integer(20), options.getPercentNonRef());
+		assertEquals(Integer.valueOf(10), options.getLowReadCount());
+		assertEquals(Integer.valueOf(20), options.getPercentNonRef());
 		assertEquals(1, options.getThreadNo());
 		assertEquals(false, options.isBamOverride());
 		assertEquals(null, options.getOutputDir());
@@ -72,8 +72,8 @@ public class OptionsIniTest {
 		
 		//get value from ini
 		assertEquals("level", options.getLogLevel());
-		assertEquals(new Integer(1), options.getLowReadCount());
-		assertEquals(new Integer(100), options.getPercentNonRef());
+		assertEquals(Integer.valueOf(1), options.getLowReadCount());
+		assertEquals(Integer.valueOf(100), options.getPercentNonRef());
 		assertEquals(10, options.getThreadNo());
 		assertEquals(true, options.isBamOverride());
 		assertEquals(null, options.getOutputDir()); //only for view and metrics

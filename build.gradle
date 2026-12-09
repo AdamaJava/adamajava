@@ -1,20 +1,22 @@
-buildscript {
-  repositories {
-    maven {
-      url = uri("https://plugins.gradle.org/m2/")
-    }
-  }
-  dependencies {
-    classpath("com.github.spotbugs.snom:spotbugs-gradle-plugin:6.0.4")
-  }
-}
 apply plugin: 'base'
 
+// short git hash for the jar manifests and version; "unknown" when building outside a git checkout
+// (e.g. from a source zip), where git rev-parse fails
+def gitRevision() {
+    try {
+        def proc = ['git', 'rev-parse', '--short', 'HEAD'].execute(null, rootDir)
+        def out = proc.text.trim()
+        return (proc.waitFor() == 0 && out) ? out : 'unknown'
+    } catch (IOException e) {
+        return 'unknown'
+    }
+}
+
 ext {
-    revision = "git rev-parse --short HEAD".execute().text.trim()
+    revision = gitRevision()
     adamalib = file('adama/build/lib').absolutePath
 
-    //create version from verionId 
+    //create version from verionId
     // by using the file construct, we can access the version.txt from the subprojects
     // its better groovy/gradle too
     file('version.txt').withReader { verionId = it.readLine() + "-" + revision }
@@ -22,25 +24,10 @@ ext {
 
 subprojects {
     apply plugin: 'java'
-    apply plugin: 'checkstyle'
     apply plugin: 'eclipse'
-    apply plugin: "com.github.spotbugs"
 
-    sourceCompatibility = 21
-
-    spotbugs {
-        ignoreFailures = true
-        spotbugsTest.enabled = false
-    }
-    //output to html, the default is xml
-    spotbugsMain {
-        reports {
-            html {
-                enabled = true
-                destination = file("$buildDir/reports/spotbugs/spotbugs.html")
-                stylesheet = 'fancy-hist.xsl'
-            }
-        }
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
     }
 
     repositories {
@@ -48,42 +35,36 @@ subprojects {
         flatDir(dirs:"$projectDir/../lib")
     }
 
-    checkstyle {
-        configFile = file('../config/google_check.xml')
-        toolVersion = '10.12.4'
-        checkstyleTest.enabled=false
-    }
-    checkstyleMain.onlyIf {project.hasProperty('checkstyle')}
-    checkstyleMain {
-        mustRunAfter test
-        mustRunAfter compileJava
-    }
-
-     dependencies {
+    dependencies {
         testImplementation 'junit:junit:4.13.2'
     }
 
     sourceSets {
         main { java.srcDirs=['src']; resources.srcDirs=['src'] }
-        test { java.srcDirs=['test']; test.resources.srcDirs=['test'] }
+        test { java.srcDirs=['test']; resources.srcDirs=['test'] }
     }
+    // the root build.doLast below empties adama/build/lib, so it must finish before any module copies its jars in.
+    // Serial builds happen to run it first; this keeps that true for --parallel.
+    build.mustRunAfter rootProject.tasks.named('build')
     build.doLast {
-	println "${project}: copy ${configurations.runtimeClasspath.collect { File file -> file.name }} to ${adamalib} and build/flat"
-	copy { from configurations.runtimeClasspath,libsDirectory; into file('build/flat') }
-	copy { from configurations.runtimeClasspath,libsDirectory; into adamalib }
+        println "${project}: copy ${configurations.runtimeClasspath.collect { File file -> file.name }} to ${adamalib} and build/flat"
+        copy { from configurations.runtimeClasspath, base.libsDirectory; into file('build/flat') }
+        copy { from configurations.runtimeClasspath, base.libsDirectory; into adamalib }
     }
     jar.doFirst {
-	manifest { 
-	    if(project.hasProperty('mainClassName') && project.getProperty('mainClassName') != null ) {
-		attributes 'Main-Class' : project.mainClassName 
-	    }
-	    attributes  'Implementation-Title': project.name,
-		'Implementation-Version': verionId,
-		'SVN-Version': revision,
-		'Built-By': System.properties['user.name'],
-		'Date': new java.util.Date().toString(),
-		'Class-Path' : project.configurations.runtimeClasspath.collect { it.name }.join(' ')
-	}
+        manifest {
+            // modules with the application plugin set application { mainClass = ... }
+            def app = project.extensions.findByType(JavaApplication)
+            if (app != null && app.mainClass.isPresent()) {
+                attributes 'Main-Class' : app.mainClass.get()
+            }
+            attributes  'Implementation-Title': project.name,
+                'Implementation-Version': verionId,
+                'SVN-Version': revision,
+                'Built-By': System.properties['user.name'],
+                'Date': new java.util.Date().toString(),
+                'Class-Path' : project.configurations.runtimeClasspath.collect { it.name }.join(' ')
+        }
     }
 }
 
@@ -91,30 +72,28 @@ subprojects {
 build.doLast {
     delete(adamalib)
     mkdir (adamalib)
-    copy{ from libsDirName; into 'adama/build/lib'; include '**/*.so' }
-    println "${project} build.doLast: copied from ${libsDirName} to " + adamalib
+    copy{ from base.libsDirectory; into 'adama/build/lib'; include '**/*.so' }
+    println "${project} build.doLast: copied from ${base.libsDirectory.get()} to " + adamalib
 }
 
 task dist(type: Zip) {
     def zippedDir = "${project.name}"
     into(zippedDir){
-	into ('lib') {from 'adama/build/lib'}
-	into ('licenses') { from 'adama/licenses' }
-	into ('bin') { from 'adama/bin'; fileMode = 0755 }
-	println "${project} inside task dist"
+        into ('lib') {from 'adama/build/lib'}
+        into ('licenses') { from 'adama/licenses' }
+        into ('bin') { from 'adama/bin'; fileMode = 0755 }
     }
-    destinationDirectory = 'adama/build/distributions' as File
+    destinationDirectory = layout.projectDirectory.dir('adama/build/distributions')
 }
 
 task latest_dist(type: Zip) {
     archiveVersion = verionId
     def zippedDir = "${project.name}"
-    destinationDirectory = new java.io.File("adama/build/latest_distributions")
+    destinationDirectory = layout.projectDirectory.dir('adama/build/latest_distributions')
     into(zippedDir) {
-	into('lib') { from 'adama/build/lib' }
-	into('bin') { from 'adama/bin'; fileMode = 0755 }
-	into('licenses') { from 'adama/licenses' }
-	println "${project} inside task latest_dist"
+        into('lib') { from 'adama/build/lib' }
+        into('bin') { from 'adama/bin'; fileMode = 0755 }
+        into('licenses') { from 'adama/licenses' }
     }
 }
 

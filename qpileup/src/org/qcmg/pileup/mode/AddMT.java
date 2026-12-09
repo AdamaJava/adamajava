@@ -228,8 +228,8 @@ public class AddMT {
 	        					logger.info("Reading read range: " + readRange);
 	        					String chrName = readRange.split(":")[0];
 	        					String pos = readRange.split(":")[1];
-	        					Integer start = new Integer(pos.split("-")[0]);
-	        					Integer end = new Integer(pos.split("-")[1]);
+	        					Integer start = Integer.valueOf(pos.split("-")[0]);
+	        					Integer end = Integer.valueOf(pos.split("-")[1]);
 	        					Chromosome chr = new Chromosome(chrName, getChromosomeByName(chrName).getTotalLength(), start, end);	        					
 	        					chromosomesToAdd.add(chr);
 	        					

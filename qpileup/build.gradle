@@ -1,6 +1,6 @@
 apply plugin: 'application'
 
-mainClassName = 'org.qcmg.pileup.QPileup'
+application { mainClass = 'org.qcmg.pileup.QPileup' }
 def scriptname = 'qpileup'
 def isExecutable = true
 

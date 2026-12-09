@@ -80,8 +80,8 @@ public class OptionsTest {
 		assertTrue(options.includeIndel());
 		assertTrue(options.includeIntron());
 		assertFalse(options.isNovelstarts());
-		assertEquals(new Integer(1), options.getMappingQuality());
-		assertEquals(new Integer(0), options.getBaseQuality());		
+		assertEquals(Integer.valueOf(1), options.getMappingQuality());
+		assertEquals(Integer.valueOf(0), options.getBaseQuality());		
 	}
 	
 	@Test
@@ -98,8 +98,8 @@ public class OptionsTest {
 		assertFalse(options.includeIndel());
 		assertFalse(options.includeIntron());
 		assertFalse(options.isNovelstarts());
-		assertEquals(new Integer(10), options.getMappingQuality());
-		assertEquals(new Integer(5), options.getBaseQuality());		
+		assertEquals(Integer.valueOf(10), options.getMappingQuality());
+		assertEquals(Integer.valueOf(5), options.getBaseQuality());		
 	}
 	
 	@Test
@@ -114,8 +114,8 @@ public class OptionsTest {
 		assertTrue(options.includeIndel());
 		assertTrue(options.includeIntron());
 		assertTrue(options.isNovelstarts());
-		assertEquals(new Integer(10), options.getMappingQuality());
-		assertEquals(new Integer(7), options.getBaseQuality());			
+		assertEquals(Integer.valueOf(10), options.getMappingQuality());
+		assertEquals(Integer.valueOf(7), options.getBaseQuality());			
 	}
 	
 	@Test
@@ -131,8 +131,8 @@ public class OptionsTest {
 		assertTrue(options.includeIndel());
 		assertFalse(options.includeIntron());
 		assertFalse(options.isNovelstarts());
-		assertEquals(new Integer(10), options.getMappingQuality());
-		assertEquals(new Integer(10), options.getBaseQuality());		
+		assertEquals(Integer.valueOf(10), options.getMappingQuality());
+		assertEquals(Integer.valueOf(10), options.getBaseQuality());		
 	}
 	
 	@Test(expected=QBasePileupException.class)
