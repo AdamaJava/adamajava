@@ -256,7 +256,7 @@ public class PileupSAMRecordTest {
 	private void assertReadDataRecord(PileupSAMRecord r, int pos, int mapQual, int dupCount, int readStart, int readNonDup, int readEnd, int mateUnmapped) {
 		assertEquals(1, r.getPileupDataRecords().size());
 		PileupDataRecord dataRecord = r.getPileupDataRecords().get(0);
-		assertEquals(new Integer(pos), dataRecord.getPosition());
+		assertEquals(Integer.valueOf(pos), dataRecord.getPosition());
 		assertEquals(mapQual, dataRecord.getMapQual());
 		assertEquals(dupCount, dataRecord.getDupCount());
 		assertEquals(readNonDup, readStart, dataRecord.getStartAll());

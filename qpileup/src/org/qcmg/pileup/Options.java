@@ -135,7 +135,7 @@ public final class Options {
 		this.hdfFile = generalSection.get("hdf");
 		this.mode = generalSection.get("mode");
 		this.threadNo = generalSection.containsKey("thread_no")? 
-				new Integer(generalSection.get("thread_no")) : DEFAULT_THREAD; 
+				Integer.valueOf(generalSection.get("thread_no")) : DEFAULT_THREAD; 
 		
 		//[general] "bam_override" for add & remove mode
 		if ((mode.equals("remove") || mode.equals("add") || mode.equals("merge")) && 
@@ -168,8 +168,8 @@ public final class Options {
 			Section bootstrap = ini.get("bootstrap");	
 			if(bootstrap == null) throw new QPileupException("NO_MODE", "bootstrap");
 			referenceFile = bootstrap.get("reference");			
-			lowReadCount = bootstrap.containsKey("low_read_count")? new Integer(bootstrap.get("low_read_count")) : 10;					
-			percentnonref =	bootstrap.containsKey("nonref_percent")? new Integer(bootstrap.get("nonref_percent")) : 20;							
+			lowReadCount = bootstrap.containsKey("low_read_count")? Integer.valueOf(bootstrap.get("low_read_count")) : 10;					
+			percentnonref =	bootstrap.containsKey("nonref_percent")? Integer.valueOf(bootstrap.get("nonref_percent")) : 20;							
 		}	
 			
 		if (mode.equals("add") || mode.equals("remove")) {
@@ -249,7 +249,7 @@ public final class Options {
 		if (mode.equals("metrics")) {
 			
 			Section metrics = ini.get("metrics");
-			Integer minBasesPerPatient = new Integer(metrics.get("min_bases"));
+			Integer minBasesPerPatient = Integer.valueOf(metrics.get("min_bases"));
 			this.tmpDir = metrics.get("temporary_dir");
 			summaryMetric.setMinBasesPerPatient(minBasesPerPatient);
 						
@@ -276,19 +276,19 @@ public final class Options {
 							
 							if (element.equals(PileupConstants.METRIC_SNP)) { //parse [metrics/snp]	
 								if (section.containsKey("nonref_percent")) {
-									snpPercentNonRef = new Integer(section.get("nonref_percent"));
+									snpPercentNonRef = Integer.valueOf(section.get("nonref_percent"));
 								} else {
 									snpPercentNonRef = 20;
 								}
 								
 								if (section.containsKey("nonref_count")) {
-									snpNonRefCount = new Integer(section.get("nonref_count"));
+									snpNonRefCount = Integer.valueOf(section.get("nonref_count"));
 								} else {
 									snpNonRefCount = 10;
 								}
 								
 								if (section.containsKey("high_nonref_count")) {
-									snpHighNonRefCount = new Integer(section.get("high_nonref_count"));
+									snpHighNonRefCount = Integer.valueOf(section.get("high_nonref_count"));
 								} else {
 									snpHighNonRefCount = 0;
 								}
@@ -307,7 +307,7 @@ public final class Options {
 									germlineDbFile = new File (section.get("germlineDB"));									
 								}
 
-								Integer winCount = new Integer(section.get("window_count"));
+								Integer winCount = Integer.valueOf(section.get("window_count"));
 								Metric metric = new SnpMetric(new File(hdfFile).getName(), hdfFile, pileupDir.getAbsolutePath(), snpDir.getAbsolutePath(), snpPercentNonRef, snpNonRefCount, snpHighNonRefCount, dbSNPFile, germlineDbFile,
 										comparisonSnpFile, comparisonSnpFileFormat, comparisonSnpFileAnnotation, winCount, tmpDir);
 								
@@ -315,14 +315,14 @@ public final class Options {
 								
 							} else if (element.equals(PileupConstants.METRIC_STRAND_BIAS)) { //parse [metrics/strand_bias]	
 								
-								Integer minPercentDiff = new Integer(section.get("min_percent_diff"));								
-								Integer minNonReferenceBases = new Integer(section.get("min_nonreference_bases"));
+								Integer minPercentDiff = Integer.valueOf(section.get("min_percent_diff"));								
+								Integer minNonReferenceBases = Integer.valueOf(section.get("min_nonreference_bases"));
 								Metric metric = new StrandBiasMetric(new File(hdfFile).getName(), hdfFile, pileupDir.getAbsolutePath(), minPercentDiff, minBasesPerPatient, minNonReferenceBases);
 								summaryMetric.addMetric(PileupConstants.METRIC_STRAND_BIAS, metric);
 								
 							} else {								
-									Double posvalue = new Double(section.get("position_value"));	
-									Integer winCount = new Integer(section.get("window_count"));
+									Double posvalue = Double.valueOf(section.get("position_value"));	
+									Integer winCount = Integer.valueOf(section.get("window_count"));
 									
 									if (element.equals(PileupConstants.METRIC_INDEL)) {								
 										Metric metric = new IndelMetric(posvalue, winCount, minBasesPerPatient);										
@@ -932,7 +932,7 @@ public final class Options {
 					if (data[0].equals("chrXY")) {
 						range = "chrX" + ":" + data[1] + "-" + data[1];
 					}
-					int pos = new Integer(data[1]);
+					int pos = Integer.valueOf(data[1]);
 					if (positionMap.containsKey(data[0])) {
 						positionMap.get(data[0]).put(pos, range);
 					} else {

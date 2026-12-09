@@ -94,31 +94,31 @@ public class StrandedMetricsHtmlRecord extends HtmlRecord {
 	}
 
 	private void addToMaps(String hdf, String[] values) {
-		Integer pos = new Integer(values[POS_INDEX]);
+		Integer pos = Integer.valueOf(values[POS_INDEX]);
 		//clips
-		Integer fclipCount = new Integer(values[CLIP_SSTART_INDEX_F]) + new Integer(values[CLIP_HSTART_INDEX_F]);
+		Integer fclipCount = Integer.valueOf(values[CLIP_SSTART_INDEX_F]) + Integer.valueOf(values[CLIP_HSTART_INDEX_F]);
 		addToMap(hdf, pos, fclips, fclipCount);
-		Integer rclipCount = new Integer(values[CLIP_SSTART_INDEX_R]) + new Integer(values[CLIP_HSTART_INDEX_R]);
+		Integer rclipCount = Integer.valueOf(values[CLIP_SSTART_INDEX_R]) + Integer.valueOf(values[CLIP_HSTART_INDEX_R]);
 		addToMap(hdf, pos, rclips, rclipCount);
 		//indels
-		Integer indelCount = new Integer(values[DEL_INDEX_F]) +  new Integer(values[INS_INDEX_F]);
+		Integer indelCount = Integer.valueOf(values[DEL_INDEX_F]) +  Integer.valueOf(values[INS_INDEX_F]);
 		addToMap(hdf, pos, findels, indelCount);
-		indelCount = new Integer(values[DEL_INDEX_R]) + new Integer(values[INS_INDEX_R]);
+		indelCount = Integer.valueOf(values[DEL_INDEX_R]) + Integer.valueOf(values[INS_INDEX_R]);
 		addToMap(hdf, pos, rindels, indelCount);
 		//nonrefbases
-		Integer nonrefCount = new Integer(values[NONREF_INDEX_F]);
+		Integer nonrefCount = Integer.valueOf(values[NONREF_INDEX_F]);
 		addToMap(hdf, pos, fnonrefs, nonrefCount);
-		nonrefCount = new Integer(values[NONREF_INDEX_R]);
+		nonrefCount = Integer.valueOf(values[NONREF_INDEX_R]);
 		addToMap(hdf, pos, rnonrefs, nonrefCount);
 		//totals
-		Integer totalCount = new Integer(values[REF_INDEX_F]) + new Integer(values[NONREF_INDEX_F]) + fclipCount + new Integer(values[DEL_INDEX_F]);
+		Integer totalCount = Integer.valueOf(values[REF_INDEX_F]) + Integer.valueOf(values[NONREF_INDEX_F]) + fclipCount + Integer.valueOf(values[DEL_INDEX_F]);
 		addToMap(hdf, pos, ftotals, totalCount);
-		totalCount = new Integer(values[REF_INDEX_R]) + new Integer(values[NONREF_INDEX_R]) + rclipCount + new Integer(values[DEL_INDEX_R]);
+		totalCount = Integer.valueOf(values[REF_INDEX_R]) + Integer.valueOf(values[NONREF_INDEX_R]) + rclipCount + Integer.valueOf(values[DEL_INDEX_R]);
 		addToMap(hdf, pos, rtotals, totalCount);
 		
-		Integer mapqCount = new Integer(values[MQ_INDEX_F]);
+		Integer mapqCount = Integer.valueOf(values[MQ_INDEX_F]);
 		addToMap(hdf, pos, fmapqs, mapqCount);
-		mapqCount = new Integer(values[MQ_INDEX_R]);
+		mapqCount = Integer.valueOf(values[MQ_INDEX_R]);
 		addToMap(hdf, pos, rmapqs, mapqCount);
 		
 	}
@@ -168,10 +168,10 @@ public class StrandedMetricsHtmlRecord extends HtmlRecord {
 		String base = null;
 		for (String s: vals) {
 			if (s.startsWith("HpStart")) {
-				hpStart = new Integer(s.replace("HpStart=", ""));
+				hpStart = Integer.valueOf(s.replace("HpStart=", ""));
 			}
 			if (s.startsWith("HpEnd")) {
-				hpEnd = new Integer(s.replace("HpEnd=", ""));
+				hpEnd = Integer.valueOf(s.replace("HpEnd=", ""));
 			}
 			if (s.startsWith("HPBase")) {
 				base = s.replace("HPBase=", "");

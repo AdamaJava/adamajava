@@ -156,12 +156,12 @@ public class IndelPositionPileupTest {
 	private Options createMockOptions(File fref) throws IOException {
 		Options options = createMock(Options.class);
 		
-		expect(options.getSoftClipWindow()).andReturn(new Integer(13));
-		expect(options.getSoftClipWindow()).andReturn(new Integer(13));
-		expect(options.getNearbyHomopolymerWindow()).andReturn(new Integer(10));
-		expect(options.getNearbyHomopolymerWindow()).andReturn(new Integer(10));
-		expect(options.getNearbyIndelWindow()).andReturn(new Integer(3));
-		expect(options.getNearbyIndelWindow()).andReturn(new Integer(3));		
+		expect(options.getSoftClipWindow()).andReturn(Integer.valueOf(13));
+		expect(options.getSoftClipWindow()).andReturn(Integer.valueOf(13));
+		expect(options.getNearbyHomopolymerWindow()).andReturn(Integer.valueOf(10));
+		expect(options.getNearbyHomopolymerWindow()).andReturn(Integer.valueOf(10));
+		expect(options.getNearbyIndelWindow()).andReturn(Integer.valueOf(3));
+		expect(options.getNearbyIndelWindow()).andReturn(Integer.valueOf(3));		
 		expect(options.getReference()).andReturn( fref);
 		expect(options.getReference()).andReturn( fref);
 		replay(options);

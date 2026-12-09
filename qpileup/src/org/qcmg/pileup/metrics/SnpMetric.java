@@ -60,7 +60,7 @@ public class SnpMetric extends Metric {
 	private String uuid;
 	private String snpTmpFileStem;
 	private String hdfFilePath;
-	private Integer minStrandBiasDifference = new Integer(10);
+	private Integer minStrandBiasDifference = Integer.valueOf(10);
 	private String snpLowConfStem;
 	private double minSnpPercentNonRef = 0.1;
 	private double minSnpNonRefCount = 5;
@@ -567,7 +567,7 @@ public class SnpMetric extends Metric {
 				
 				String[] values = tab.split("\t");
 				String key = values[0];
-				ChrRangePosition chrPos = new ChrRangePosition(key, new Integer(values[3]), new Integer(values[4])); 
+				ChrRangePosition chrPos = new ChrRangePosition(key, Integer.valueOf(values[3]), Integer.valueOf(values[4])); 
 				if (map.containsKey(key)) {
 					map.get(key).put(chrPos, tab);
 				} else {				
@@ -612,7 +612,7 @@ public class SnpMetric extends Metric {
 				if (!values[18].equals("--")) {
 					snpRecord.setNormalGenotype(GenotypeEnum.valueOf(values[18]));
 				}
-				snpRecord.setAltBaseCount(new Integer(values[19]));
+				snpRecord.setAltBaseCount(Integer.valueOf(values[19]));
 				if (values[20].equals("true")) {
 					snpRecord.setStrandBias(true);
 				}

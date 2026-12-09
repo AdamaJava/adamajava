@@ -304,7 +304,7 @@ public class QPileupRecord {
 	private void addNonZeroBase(Map<Character, Long> map, Base b) {
 		long count = getElementCount("base" + b.getBase());
 		if (b.getCount() > 0 && b.trueBase()) {
-			map.put(new Character(b.getBase()), count);
+			map.put(Character.valueOf(b.getBase()), count);
 		}
 	}
 

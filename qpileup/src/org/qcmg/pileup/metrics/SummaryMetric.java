@@ -636,22 +636,22 @@ public class SummaryMetric {
 				//strand bias
 				if (values[9].equals("true")) {
 					//regular record
-					IndelRecord indel = new IndelRecord(values[0], new Integer(values[1]), new Integer(values[2]), 'N', values[6]+ "-SBIAS", new Integer(values[4]), new Integer(values[7]), new Integer(values[8]), new Integer(values[5]));
+					IndelRecord indel = new IndelRecord(values[0], Integer.valueOf(values[1]), Integer.valueOf(values[2]), 'N', values[6]+ "-SBIAS", Integer.valueOf(values[4]), Integer.valueOf(values[7]), Integer.valueOf(values[8]), Integer.valueOf(values[5]));
 					regularityMap.put(indel.getPosition(), indel);
 				} else {
 					//regular record
-					MetricRecord indel = new IndelRecord(values[0], new Integer(values[1]), new Integer(values[2]), 'N', values[6], new Integer(values[4]), new Integer(values[5]));
+					MetricRecord indel = new IndelRecord(values[0], Integer.valueOf(values[1]), Integer.valueOf(values[2]), 'N', values[6], Integer.valueOf(values[4]), Integer.valueOf(values[5]));
 					regularityMap.put(indel.getPosition(), indel);
 				}
 				
 			} else if (type.equals(PileupConstants.METRIC_NONREFBASE)) {
 				
-					MetricRecord metric = new NonReferenceMetricRecord(values[0], new Integer(values[1]), new Integer(values[4]), new Integer(values[6]), new Integer(values[7]), new Integer(values[5]));
+					MetricRecord metric = new NonReferenceMetricRecord(values[0], Integer.valueOf(values[1]), Integer.valueOf(values[4]), Integer.valueOf(values[6]), Integer.valueOf(values[7]), Integer.valueOf(values[5]));
 					regularityMap.put(metric.getPosition(), metric);
 				
 			} else {					
-				ClipRecord metric = new ClipRecord(PileupConstants.METRIC_CLIP, values[0], new Integer(values[1]), new Long(values[4]), new Integer(values[6]));
-				metric.setStartCount(new Integer(values[5]));
+				ClipRecord metric = new ClipRecord(PileupConstants.METRIC_CLIP, values[0], Integer.valueOf(values[1]), Long.valueOf(values[4]), Integer.valueOf(values[6]));
+				metric.setStartCount(Integer.valueOf(values[5]));
 				regularityMap.put(metric.getPosition(), metric);					
 			}
 		}
@@ -722,10 +722,10 @@ public class SummaryMetric {
 				String[] values = line.split("\t");				
 				
 				if (map.containsKey(values[0])) {
-					map.get(values[0]).put(new ChrRangePosition(values[0], new Integer(values[3]), new Integer(values[4])), line);
+					map.get(values[0]).put(new ChrRangePosition(values[0], Integer.valueOf(values[3]), Integer.valueOf(values[4])), line);
 				} else {
 					TreeMap<ChrRangePosition, String> treemap = new TreeMap<ChrRangePosition, String>();
-					treemap.put(new ChrRangePosition(values[0], new Integer(values[3]), new Integer(values[4])), line);
+					treemap.put(new ChrRangePosition(values[0], Integer.valueOf(values[3]), Integer.valueOf(values[4])), line);
 					map.put(values[0], treemap);
 				}				
 			}

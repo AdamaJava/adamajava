@@ -39,20 +39,20 @@ public class ChromosomeTest {
 	public void testConstructorWith2Args() throws QPileupException {
 		Chromosome c = new Chromosome("chr1", 1000);
 		assertEquals("chr1", c.getName());
-		assertEquals(new Integer(1000), c.getTotalLength());
-		assertEquals(new Integer(1000), c.getSectionLength());
-		assertEquals(new Integer(1), c.getStartPos());
-		assertEquals(new Integer(1000), c.getEndPos());
+		assertEquals(Integer.valueOf(1000), c.getTotalLength());
+		assertEquals(Integer.valueOf(1000), c.getSectionLength());
+		assertEquals(Integer.valueOf(1), c.getStartPos());
+		assertEquals(Integer.valueOf(1000), c.getEndPos());
 	}
 	
 	@Test
 	public void testConstructorWith4Args() throws QPileupException {
 		Chromosome c = new Chromosome("chr1", 1000, 1, 50);
 		assertEquals("chr1", c.getName());
-		assertEquals(new Integer(1000), c.getTotalLength());
-		assertEquals(new Integer(50), c.getSectionLength());
-		assertEquals(new Integer(1), c.getStartPos());
-		assertEquals(new Integer(50), c.getEndPos());
+		assertEquals(Integer.valueOf(1000), c.getTotalLength());
+		assertEquals(Integer.valueOf(50), c.getSectionLength());
+		assertEquals(Integer.valueOf(1), c.getStartPos());
+		assertEquals(Integer.valueOf(50), c.getEndPos());
 	}
 	
 	@Test(expected=QPileupException.class)
