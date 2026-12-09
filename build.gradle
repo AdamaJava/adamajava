@@ -43,6 +43,9 @@ subprojects {
         main { java.srcDirs=['src']; resources.srcDirs=['src'] }
         test { java.srcDirs=['test']; resources.srcDirs=['test'] }
     }
+    // the root build.doLast below empties adama/build/lib, so it must finish before any module copies its jars in.
+    // Serial builds happen to run it first; this keeps that true for --parallel.
+    build.mustRunAfter rootProject.tasks.named('build')
     build.doLast {
         println "${project}: copy ${configurations.runtimeClasspath.collect { File file -> file.name }} to ${adamalib} and build/flat"
         copy { from configurations.runtimeClasspath, base.libsDirectory; into file('build/flat') }
